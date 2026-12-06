@@ -28,4 +28,4 @@
           type: "COCServicePosition"
           text: "Remaining,ShowNoSeconds"
     position: "200,$height-70"
-    size: "($width-4)-200,70"
+    size: "$width-200,70"

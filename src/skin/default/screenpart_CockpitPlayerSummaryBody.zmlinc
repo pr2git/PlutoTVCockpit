@@ -1,11 +1,13 @@
 # the content of the screen CockpitPlayerSummary
+# rows: the title | the progress bars with their frame | the end time and the remaining time (70 of a height of 240)
 - param: {name: "width"}
 - param: {name: "height"}
 - table:
-    width: "$width"
+    width: "$width-4"
     height: "$height"
     columns: ["*"]
-    rows: ["*"]
+    rows: [130, 20, "*"]
+    spacing: "0,10"
     body:
       - row:
           - cell:
@@ -21,9 +23,13 @@
                       - convert:
                           type: "COCEventName"
                           text: "Name"
-                    position: "0,0"
-                    size: "$width-4,130"
+      - row:
+          - cell:
+              children:
+                # three progress bars over each other, each with the same frame
                 - widget:
+                    borderColor: "FdLcdAmber"
+                    borderWidth: "2"
                     foregroundColor: "FdLcdAmber"
                     render: "Progress"
                     source: "parent.Service"
@@ -33,9 +39,9 @@
                       - convert:
                           type: "COCServicePosition"
                           text: "Position"
-                    position: "2,142"
-                    size: "$width-4-4,16"
                 - widget:
+                    borderColor: "FdLcdAmber"
+                    borderWidth: "2"
                     foregroundColor: "md_outline"
                     render: "Progress"
                     source: "parent.Service"
@@ -45,8 +51,6 @@
                       - convert:
                           type: "COCBeforeTSPosition"
                           text: "Position"
-                    position: "2,142"
-                    size: "$width-4-4,16"
                 - widget:
                     borderColor: "FdLcdAmber"
                     borderWidth: "2"
@@ -59,11 +63,11 @@
                       - convert:
                           type: "COCRecordPosition"
                           text: "Position"
-                    position: "0,140"
-                    size: "$width-4,20"
+      - row:
+          - cell:
+              children:
                 - include:
                     file: "screenpart_EndTimeRemaining"
-                    position: "0,0"
-                    width: "$width"
-                    height: "$height"
+                    width: "e"
+                    height: "e"
                     source: "parent.Service"
