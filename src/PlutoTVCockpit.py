@@ -676,7 +676,7 @@ class PlutoTVCockpit(Screen, HelpableScreen):
         )
 
     def isClosed(self):
-        return self.closed is not False    # None once enigma2 has torn the screen down
+        return getattr(self, "closed", None) is not False    # None, or gone, once enigma2 has torn the screen down
 
     def close(self, *_args, **_kwargs):
         self.closed = True
